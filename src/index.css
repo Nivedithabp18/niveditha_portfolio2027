@@ -1,0 +1,327 @@
+@import "tailwindcss";
+
+:root {
+  --font-heading: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-hero-display: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --accent-red: #DF2026;
+  --canvas-bg: #F8F8F6;
+  --ink: #0E0E10;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--canvas-bg);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--canvas-bg);
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+  font-weight: 800;
+}
+
+.font-hero-display {
+  font-family: var(--font-hero-display);
+  font-weight: 900;
+}
+
+.hero-video {
+  object-position: 68% center;
+}
+
+/* Unified seamless whitish editorial canvas across all sections */
+.seamless-paper-canvas {
+  background-color: #f8f8f6;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 15% 10%, rgba(223, 32, 38, 0.045), transparent 65%),
+    radial-gradient(ellipse 70% 40% at 85% 32%, rgba(0, 0, 0, 0.03), transparent 70%),
+    radial-gradient(ellipse 75% 45% at 20% 62%, rgba(244, 196, 48, 0.055), transparent 70%),
+    radial-gradient(ellipse 70% 45% at 85% 86%, rgba(223, 32, 38, 0.04), transparent 68%);
+}
+
+/* Refined typographic depth */
+.display-depth {
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.display-depth-red {
+  text-shadow: 0 12px 32px rgba(223, 32, 38, 0.2);
+}
+
+/* Optical focus bottom veil so content scrolls out of soft blur into sharpness */
+.bottom-blur-veil {
+  -webkit-mask-image: linear-gradient(to top, black 0%, rgba(0, 0, 0, 0.4) 55%, transparent 100%);
+  mask-image: linear-gradient(to top, black 0%, rgba(0, 0, 0, 0.4) 55%, transparent 100%);
+}
+
+/* Continuous infinite red marquee ribbon (right to left) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 24s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Certificate images scrolling LEFT TO RIGHT */
+@keyframes marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.cert-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr 48s linear infinite;
+  will-change: transform;
+}
+
+.cert-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+.cert-edge-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 5%,
+    black 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 5%,
+    black 95%,
+    transparent 100%
+  );
+}
+
+/* Blur-to-clear optical fade reveal classes (no jarring vertical page jumps) */
+.reveal {
+  opacity: 0;
+  filter: blur(7px);
+  transition:
+    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, filter;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  filter: blur(0px);
+}
+
+.reveal-left {
+  opacity: 0;
+  filter: blur(8px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, filter;
+}
+
+.reveal-left.is-visible {
+  opacity: 1;
+  filter: blur(0px);
+}
+
+/* Soft blur fade headline reveal */
+.curtain-reveal {
+  opacity: 0;
+  filter: blur(10px);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, filter;
+}
+
+.curtain-reveal.is-visible {
+  opacity: 1;
+  filter: blur(0px);
+}
+
+.reveal-delay-1 {
+  transition-delay: 80ms;
+}
+
+.reveal-delay-2 {
+  transition-delay: 160ms;
+}
+
+.reveal-delay-3 {
+  transition-delay: 240ms;
+}
+
+.reveal-delay-4 {
+  transition-delay: 320ms;
+}
+
+/* Optical section focus container */
+.page-section-focus {
+  position: relative;
+}
+
+/* Interactive skill card shine sweep */
+.skill-card {
+  overflow: hidden;
+  transition:
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.32s ease;
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(223, 32, 38, 0.22),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.skill-card:hover::before {
+  opacity: 1;
+}
+
+.skill-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.09) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.skill-card:hover::after {
+  left: 145%;
+}
+
+/* Hero initial staggered entrance */
+@keyframes hero-focus-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter-1 {
+  animation: hero-focus-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.hero-enter-2 {
+  animation: hero-focus-in 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.hero-enter-3 {
+  animation: hero-focus-in 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+.hero-enter-4 {
+  animation: hero-focus-in 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+}
+
+@keyframes gentle-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.scroll-bob {
+  animation: gentle-bob 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .cert-marquee-track,
+  .scroll-bob,
+  .hero-enter-1,
+  .hero-enter-2,
+  .hero-enter-3,
+  .hero-enter-4 {
+    animation: none;
+  }
+  .reveal,
+  .reveal-left,
+  .curtain-reveal {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Modal animation */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1);
+  }
+}
+
+.modal-panel {
+  animation: modal-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Project card tab clip path */
+.folder-tab-clip {
+  clip-path: polygon(0 0, 86% 0, 100% 100%, 0 100%);
+}
